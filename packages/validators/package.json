@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-validators",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Brazilian document validators (CPF/CNPJ) for Floyd SDK",
   "type": "module",
   "main": "./dist/index.js",
