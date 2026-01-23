@@ -6,7 +6,7 @@ on:
       version:
         description: 'Version bump type (patch, minor, major) or skip to keep current'
         required: false
-        default: 'skip'
+        default: 'patch'
         type: choice
         options:
           - skip
@@ -37,33 +37,130 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Run tests
+        run: npm test
+
       - name: Build packages
-        run: |
-          cd packages/types && npm run build
-          cd ../validators && npm run build
-          cd ../sdk && npm run build
-          cd ../webhooks && npm run build
+        run: npm run build
 
       - name: Configure git
-        if: ${{ github.event.inputs.version != 'skip' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+      - name: Get current version
+        id: current_version
+        run: |
+          CURRENT_VERSION=$(node -p "require('./packages/sdk/package.json').version")
+          echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+
       - name: Bump versions
         if: ${{ github.event.inputs.version != 'skip' }}
+        run: npm version ${{ github.event.inputs.version }} --workspaces --no-git-tag-version
+
+      - name: Get new version
+        id: new_version
         run: |
-          cd packages/types && npm version ${{ github.event.inputs.version }} --no-git-tag-version
-          cd ../validators && npm version ${{ github.event.inputs.version }} --no-git-tag-version
-          cd ../sdk && npm version ${{ github.event.inputs.version }} --no-git-tag-version
-          cd ../webhooks && npm version ${{ github.event.inputs.version }} --no-git-tag-version
+          NEW_VERSION=$(node -p "require('./packages/sdk/package.json').version")
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Generate changelog
+        id: changelog
+        run: |
+          # Get the latest tag or use initial commit if no tags exist
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD)
+
+          echo "Generating changelog since $LATEST_TAG"
+
+          # Generate changelog grouped by type
+          {
+            echo "## What's Changed"
+            echo ""
+            
+            # Features
+            FEATURES=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^feat" --no-merges 2>/dev/null || true)
+            if [ -n "$FEATURES" ]; then
+              echo "### ✨ Features"
+              echo "$FEATURES"
+              echo ""
+            fi
+            
+            # Bug fixes
+            FIXES=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^fix" --no-merges 2>/dev/null || true)
+            if [ -n "$FIXES" ]; then
+              echo "### 🐛 Bug Fixes"
+              echo "$FIXES"
+              echo ""
+            fi
+            
+            # Performance
+            PERF=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^perf" --no-merges 2>/dev/null || true)
+            if [ -n "$PERF" ]; then
+              echo "### ⚡ Performance"
+              echo "$PERF"
+              echo ""
+            fi
+            
+            # Documentation
+            DOCS=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^docs" --no-merges 2>/dev/null || true)
+            if [ -n "$DOCS" ]; then
+              echo "### 📚 Documentation"
+              echo "$DOCS"
+              echo ""
+            fi
+            
+            # Tests
+            TESTS=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^test" --no-merges 2>/dev/null || true)
+            if [ -n "$TESTS" ]; then
+              echo "### 🧪 Tests"
+              echo "$TESTS"
+              echo ""
+            fi
+            
+            # Chores/maintenance
+            CHORES=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --grep="^chore" --no-merges 2>/dev/null || true)
+            if [ -n "$CHORES" ]; then
+              echo "### 🔧 Maintenance"
+              echo "$CHORES"
+              echo ""
+            fi
+            
+            # Other commits (not matching conventional commit types)
+            OTHER=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --no-merges --invert-grep --grep="^feat" --grep="^fix" --grep="^perf" --grep="^docs" --grep="^test" --grep="^chore" 2>/dev/null || true)
+            if [ -n "$OTHER" ]; then
+              echo "### 📦 Other Changes"
+              echo "$OTHER"
+              echo ""
+            fi
+            
+            echo "---"
+            echo ""
+            echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$LATEST_TAG...v${{ steps.new_version.outputs.version }}"
+          } > CHANGELOG_BODY.md
+
+          cat CHANGELOG_BODY.md
 
       - name: Commit version bump
         if: ${{ github.event.inputs.version != 'skip' }}
         run: |
           git add .
-          git commit -m "chore: bump version (${{ github.event.inputs.version }})"
+          git commit -m "chore(release): v${{ steps.new_version.outputs.version }}"
           git push
+
+      - name: Create and push tag
+        run: |
+          git tag -a "v${{ steps.new_version.outputs.version }}" -m "Release v${{ steps.new_version.outputs.version }}"
+          git push origin "v${{ steps.new_version.outputs.version }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.new_version.outputs.version }}
+          name: v${{ steps.new_version.outputs.version }}
+          body_path: CHANGELOG_BODY.md
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish @tormentalabs/floyd-types
         run: npm publish --access public --provenance
