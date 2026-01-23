@@ -23,7 +23,8 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run test && npm run build"
   },
   "dependencies": {
     "@tormentalabs/floyd-types": "*",
