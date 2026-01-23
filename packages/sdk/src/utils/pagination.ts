@@ -38,6 +38,7 @@ export function createPaginationIterator<T>(
             // Check max items limit
             if (maxItems !== undefined && fetchedCount >= maxItems) {
               done = true;
+              buffer = [];
             }
 
             return { value, done: false };
@@ -74,6 +75,7 @@ export function createPaginationIterator<T>(
             // Check max items limit
             if (maxItems !== undefined && fetchedCount >= maxItems) {
               done = true;
+              buffer = [];
             }
 
             return { value, done: false };
