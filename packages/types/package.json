@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-types",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "TypeScript type definitions for the Floyd Blockchain API",
   "type": "module",
   "main": "./dist/index.js",
