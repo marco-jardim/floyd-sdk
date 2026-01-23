@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-webhooks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Webhook handling SDK for the Floyd Blockchain API",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,9 @@
       "import": "./dist/testing.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts src/testing.ts --format esm --dts --clean",
     "typecheck": "tsc --noEmit",
@@ -37,13 +39,23 @@
     "fastify": ">=4.0.0"
   },
   "peerDependenciesMeta": {
-    "express": { "optional": true },
-    "fastify": { "optional": true }
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=24.0.0"
   },
-  "keywords": ["floyd", "webhooks", "blockchain", "api", "events"],
+  "keywords": [
+    "floyd",
+    "webhooks",
+    "blockchain",
+    "api",
+    "events"
+  ],
   "author": "Floyd Team",
   "license": "MIT",
   "repository": {

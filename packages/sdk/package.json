@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official Node.js SDK for the Floyd Blockchain API",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,9 @@
       "import": "./dist/testing.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts src/testing.ts --format esm --dts --clean",
     "typecheck": "tsc --noEmit",
@@ -35,7 +37,15 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "keywords": ["floyd", "blockchain", "api", "sdk", "client", "nft", "ethereum"],
+  "keywords": [
+    "floyd",
+    "blockchain",
+    "api",
+    "sdk",
+    "client",
+    "nft",
+    "ethereum"
+  ],
   "author": "Floyd Team",
   "license": "MIT",
   "repository": {

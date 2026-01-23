@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-types",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TypeScript type definitions for the Floyd Blockchain API",
   "type": "module",
   "main": "./dist/index.js",
@@ -11,7 +11,9 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
     "typecheck": "tsc --noEmit",
@@ -27,7 +29,13 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "keywords": ["floyd", "types", "typescript", "blockchain", "api"],
+  "keywords": [
+    "floyd",
+    "types",
+    "typescript",
+    "blockchain",
+    "api"
+  ],
   "author": "Floyd Team",
   "license": "MIT",
   "repository": {
