@@ -10,7 +10,7 @@ import type {
   CacheConfig,
   RequestHooks,
   APIErrorResponse,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';
 
 import {
   FloydError,

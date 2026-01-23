@@ -2,7 +2,7 @@
  * Polling utilities for async operations
  */
 
-import type { Asset, BlockchainStatus } from '@floyd/types';
+import type { Asset, BlockchainStatus } from '@tormentalabs/floyd-types';
 import { TimeoutError } from '../errors.js';
 import { sleep } from './retry.js';
 

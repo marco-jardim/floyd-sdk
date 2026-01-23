@@ -3,7 +3,7 @@
  */
 
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
-import type { WebhookEvent } from '@floyd/types';
+import type { WebhookEvent } from '@tormentalabs/floyd-types';
 import { WebhookHandler, type WebhookHandlerConfig } from '../handler.js';
 import { WebhookError } from '../errors.js';
 

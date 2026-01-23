@@ -2,14 +2,14 @@
  * Custom error classes for Floyd SDK
  */
 
-import type { ValidationErrorDetail, APIErrorResponse } from '@floyd/types';
+import type { ValidationErrorDetail, APIErrorResponse } from '@tormentalabs/floyd-types';
 
 /**
  * Base error class for all Floyd SDK errors
  */
 export class FloydError extends Error {
   public readonly code: string;
-  public readonly statusCode?: number;
+  public readonly statusCode: number | undefined;
 
   constructor(
     message: string,
@@ -33,7 +33,7 @@ export class FloydError extends Error {
  * Error thrown when API request fails
  */
 export class APIError extends FloydError {
-  public readonly response?: APIErrorResponse;
+  public readonly response: APIErrorResponse | undefined;
 
   constructor(
     message: string,
@@ -114,8 +114,8 @@ export class AuthorizationError extends FloydError {
  * Error thrown when resource is not found
  */
 export class NotFoundError extends FloydError {
-  public readonly resourceType?: string;
-  public readonly resourceId?: string;
+  public readonly resourceType: string | undefined;
+  public readonly resourceId: string | undefined;
 
   constructor(
     message: string = 'Resource not found',
@@ -134,7 +134,7 @@ export class NotFoundError extends FloydError {
  * Error thrown when rate limit is exceeded
  */
 export class RateLimitError extends FloydError {
-  public readonly retryAfter?: number;
+  public readonly retryAfter: number | undefined;
 
   constructor(message: string = 'Rate limit exceeded', retryAfter?: number, options?: ErrorOptions) {
     super(message, 'RATE_LIMIT_EXCEEDED', 429, options);

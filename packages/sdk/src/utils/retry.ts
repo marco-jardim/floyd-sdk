@@ -2,7 +2,7 @@
  * Retry utilities with exponential backoff
  */
 
-import type { RetryConfig } from '@floyd/types';
+import type { RetryConfig } from '@tormentalabs/floyd-types';
 import { RateLimitError } from '../errors.js';
 
 /** Default retry configuration */

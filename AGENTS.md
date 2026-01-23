@@ -2,11 +2,14 @@
 
 Guidelines for AI coding agents working in this repository.
 
+**Repository:** https://github.com/marco-jardim/floyd-sdk
+
 ## Project Overview
 
 Official Node.js SDK for the Floyd Blockchain API. Monorepo containing multiple packages for API client, webhooks, types, and validators.
 
 **Stack:** Node.js 24+, TypeScript 5.7+, pnpm workspaces
+**npm:** [@tormentalabs/floyd-sdk](https://www.npmjs.com/package/@tormentalabs/floyd-sdk), [@tormentalabs/floyd-webhooks](https://www.npmjs.com/package/@tormentalabs/floyd-webhooks)
 
 ## Commands
 

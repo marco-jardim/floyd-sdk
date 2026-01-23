@@ -2,7 +2,7 @@
  * Pagination utilities for iterating over paginated API responses
  */
 
-import type { PaginatedResponse, PaginationOptions } from '@floyd/types';
+import type { PaginatedResponse, PaginationOptions } from '@tormentalabs/floyd-types';
 
 /** Options for paginated iteration */
 export interface PaginationIteratorOptions extends PaginationOptions {

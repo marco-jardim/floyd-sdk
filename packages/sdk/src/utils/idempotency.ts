@@ -2,7 +2,7 @@
  * Idempotency key generation and management
  */
 
-import type { IdempotencyConfig } from '@floyd/types';
+import type { IdempotencyConfig } from '@tormentalabs/floyd-types';
 
 /** Default idempotency configuration */
 export const DEFAULT_IDEMPOTENCY_CONFIG: Required<IdempotencyConfig> = {

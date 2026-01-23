@@ -64,10 +64,10 @@ export {
 export { withRetry, calculateDelay, sleep } from './utils/retry.js';
 
 // Re-export validators for convenience
-export { cpf, cnpj, validators, validateDocument, detectDocumentType } from '@floyd/validators';
+export { cpf, cnpj, validators, validateDocument, detectDocumentType } from '@tormentalabs/floyd-validators';
 
 // Re-export all types
-export type * from '@floyd/types';
+export type * from '@tormentalabs/floyd-types';
 
 // Default export
 export { Floyd as default } from './client.js';

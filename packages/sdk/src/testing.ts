@@ -24,41 +24,38 @@ import type {
   HistoryEvent,
   BlockchainStatusResponse,
   PaginatedResponse,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';
 
 import type { Floyd } from './client.js';
 import type { NFTMetadata } from './resources/metadata.js';
 
-/** Mock implementation for a resource method */
-type MockMethod<T extends (...args: unknown[]) => unknown> = T | jest.Mock<ReturnType<T>, Parameters<T>>;
-
 /** Partial mock implementations for resources */
 export interface MockResourceOverrides {
   assets?: Partial<{
-    create: MockMethod<Floyd['assets']['create']>;
-    get: MockMethod<Floyd['assets']['get']>;
-    list: MockMethod<Floyd['assets']['list']>;
-    update: MockMethod<Floyd['assets']['update']>;
-    delete: MockMethod<Floyd['assets']['delete']>;
-    transfer: MockMethod<Floyd['assets']['transfer']>;
-    verify: MockMethod<Floyd['assets']['verify']>;
-    getHistory: MockMethod<Floyd['assets']['getHistory']>;
+    create: (...args: unknown[]) => Promise<Asset>;
+    get: (...args: unknown[]) => Promise<Asset>;
+    list: (...args: unknown[]) => Promise<PaginatedResponse<Asset>>;
+    update: (...args: unknown[]) => Promise<Asset>;
+    delete: (...args: unknown[]) => Promise<void>;
+    transfer: (...args: unknown[]) => Promise<unknown>;
+    verify: (...args: unknown[]) => Promise<unknown>;
+    getHistory: (...args: unknown[]) => Promise<PaginatedResponse<HistoryEvent>>;
   }>;
   wallets?: Partial<{
-    create: MockMethod<Floyd['wallets']['create']>;
-    get: MockMethod<Floyd['wallets']['get']>;
-    getBalance: MockMethod<Floyd['wallets']['getBalance']>;
-    signMessage: MockMethod<Floyd['wallets']['signMessage']>;
-    signTypedData: MockMethod<Floyd['wallets']['signTypedData']>;
+    create: (...args: unknown[]) => Promise<Wallet>;
+    get: (...args: unknown[]) => Promise<Wallet>;
+    getBalance: (...args: unknown[]) => Promise<unknown>;
+    signMessage: (...args: unknown[]) => Promise<unknown>;
+    signTypedData: (...args: unknown[]) => Promise<unknown>;
   }>;
   history?: Partial<{
-    search: MockMethod<Floyd['history']['search']>;
+    search: (...args: unknown[]) => Promise<PaginatedResponse<HistoryEvent>>;
   }>;
   blockchain?: Partial<{
-    status: MockMethod<Floyd['blockchain']['status']>;
+    status: (...args: unknown[]) => Promise<BlockchainStatusResponse>;
   }>;
   metadata?: Partial<{
-    get: MockMethod<Floyd['metadata']['get']>;
+    get: (...args: unknown[]) => Promise<NFTMetadata>;
   }>;
 }
 

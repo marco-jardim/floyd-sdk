@@ -2,7 +2,7 @@
  * Blockchain resource - Network status and utilities
  */
 
-import type { BlockchainStatusResponse, RequestOptions } from '@floyd/types';
+import type { BlockchainStatusResponse, RequestOptions } from '@tormentalabs/floyd-types';
 import type { HttpClient } from '../http-client.js';
 
 /**

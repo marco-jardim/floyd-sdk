@@ -1,5 +1,5 @@
 {
-  "name": "@floyd/webhooks",
+  "name": "@tormentalabs/floyd-webhooks",
   "version": "1.0.0",
   "description": "Webhook handling SDK for the Floyd Blockchain API",
   "type": "module",
@@ -24,7 +24,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@floyd/types": "workspace:*"
+    "@tormentalabs/floyd-types": "*"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
@@ -48,7 +48,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/floyd-blockchain/floyd-sdk.git",
+    "url": "https://github.com/marco-jardim/floyd-sdk.git",
     "directory": "packages/webhooks"
+  },
+  "homepage": "https://github.com/marco-jardim/floyd-sdk/tree/main/packages/webhooks",
+  "bugs": {
+    "url": "https://github.com/marco-jardim/floyd-sdk/issues"
   }
 }

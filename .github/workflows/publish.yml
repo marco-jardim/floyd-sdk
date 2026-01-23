@@ -1,0 +1,90 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version bump type (patch, minor, major) or skip to keep current'
+        required: false
+        default: 'skip'
+        type: choice
+        options:
+          - skip
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build packages
+        run: |
+          cd packages/types && npm run build
+          cd ../validators && npm run build
+          cd ../sdk && npm run build
+          cd ../webhooks && npm run build
+
+      - name: Configure git
+        if: ${{ github.event.inputs.version != 'skip' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump versions
+        if: ${{ github.event.inputs.version != 'skip' }}
+        run: |
+          cd packages/types && npm version ${{ github.event.inputs.version }} --no-git-tag-version
+          cd ../validators && npm version ${{ github.event.inputs.version }} --no-git-tag-version
+          cd ../sdk && npm version ${{ github.event.inputs.version }} --no-git-tag-version
+          cd ../webhooks && npm version ${{ github.event.inputs.version }} --no-git-tag-version
+
+      - name: Commit version bump
+        if: ${{ github.event.inputs.version != 'skip' }}
+        run: |
+          git add .
+          git commit -m "chore: bump version (${{ github.event.inputs.version }})"
+          git push
+
+      - name: Publish @tormentalabs/floyd-types
+        run: npm publish --access public --provenance
+        working-directory: packages/types
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @tormentalabs/floyd-validators
+        run: npm publish --access public --provenance
+        working-directory: packages/validators
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @tormentalabs/floyd-sdk
+        run: npm publish --access public --provenance
+        working-directory: packages/sdk
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @tormentalabs/floyd-webhooks
+        run: npm publish --access public --provenance
+        working-directory: packages/webhooks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

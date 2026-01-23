@@ -2,9 +2,9 @@
  * Webhook event handler with type-safe event routing
  */
 
-import type { WebhookEventType, WebhookEventMap, WebhookEvent } from '@floyd/types';
+import type { WebhookEventType, WebhookEventMap, WebhookEvent } from '@tormentalabs/floyd-types';
 import { verifySignature, parseSignatureHeader, type VerifyOptions } from './signature.js';
-import { PayloadParseError, SignatureVerificationError } from './errors.js';
+import { PayloadParseError } from './errors.js';
 
 /** Event handler function */
 export type EventHandler<T extends WebhookEventType> = (

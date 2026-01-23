@@ -70,4 +70,4 @@ export type {
   AssetBlockchainConfirmedEventData,
   AssetBlockchainFailedEventData,
   WalletCreatedEventData,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';

@@ -1,5 +1,5 @@
 {
-  "name": "@floyd/validators",
+  "name": "@tormentalabs/floyd-validators",
   "version": "1.0.0",
   "description": "Brazilian document validators (CPF/CNPJ) for Floyd SDK",
   "type": "module",
@@ -20,7 +20,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@floyd/types": "workspace:*"
+    "@tormentalabs/floyd-types": "*"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
@@ -35,7 +35,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/floyd-blockchain/floyd-sdk.git",
+    "url": "https://github.com/marco-jardim/floyd-sdk.git",
     "directory": "packages/validators"
+  },
+  "homepage": "https://github.com/marco-jardim/floyd-sdk/tree/main/packages/validators",
+  "bugs": {
+    "url": "https://github.com/marco-jardim/floyd-sdk/issues"
   }
 }

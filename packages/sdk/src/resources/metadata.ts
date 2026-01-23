@@ -2,7 +2,7 @@
  * Metadata resource - NFT metadata retrieval (public endpoint)
  */
 
-import type { RequestOptions } from '@floyd/types';
+import type { RequestOptions } from '@tormentalabs/floyd-types';
 import type { HttpClient } from '../http-client.js';
 
 /** NFT Metadata response */

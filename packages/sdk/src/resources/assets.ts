@@ -14,7 +14,7 @@ import type {
   PaginatedResponse,
   PaginationOptions,
   RequestOptions,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';
 
 import type { HttpClient } from '../http-client.js';
 import { createPaginationIterator, type PaginationIteratorOptions } from '../utils/pagination.js';

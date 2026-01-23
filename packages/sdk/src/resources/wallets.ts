@@ -10,7 +10,7 @@ import type {
   SignTypedDataRequest,
   SignatureResponse,
   RequestOptions,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';
 
 import type { HttpClient } from '../http-client.js';
 

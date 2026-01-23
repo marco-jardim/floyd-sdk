@@ -1,15 +1,18 @@
 # Floyd SDK
 
+[![npm version](https://img.shields.io/npm/v/@tormentalabs/floyd-sdk.svg)](https://www.npmjs.com/package/@tormentalabs/floyd-sdk)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 Official Node.js SDK for the Floyd Blockchain API.
 
 ## Packages
 
 | Package | Description |
 |---------|-------------|
-| [`@floyd/sdk`](./packages/sdk) | Core API client with retry, caching, and pagination |
-| [`@floyd/webhooks`](./packages/webhooks) | Webhook signature verification and event handling |
-| [`@floyd/types`](./packages/types) | TypeScript type definitions |
-| [`@floyd/validators`](./packages/validators) | Brazilian document validators (CPF/CNPJ) |
+| [`@tormentalabs/floyd-sdk`](./packages/sdk) | Core API client with retry, caching, and pagination |
+| [`@tormentalabs/floyd-webhooks`](./packages/webhooks) | Webhook signature verification and event handling |
+| [`@tormentalabs/floyd-types`](./packages/types) | TypeScript type definitions |
+| [`@tormentalabs/floyd-validators`](./packages/validators) | Brazilian document validators (CPF/CNPJ) |
 
 ## Requirements
 
@@ -20,10 +23,10 @@ Official Node.js SDK for the Floyd Blockchain API.
 
 ```bash
 # Install the main SDK
-npm install @floyd/sdk
+npm install @tormentalabs/floyd-sdk
 
 # For webhook handling
-npm install @floyd/webhooks
+npm install @tormentalabs/floyd-webhooks
 ```
 
 ## Quick Start
@@ -31,7 +34,7 @@ npm install @floyd/webhooks
 ### API Client
 
 ```typescript
-import { Floyd } from '@floyd/sdk';
+import { Floyd } from '@tormentalabs/floyd-sdk';
 
 const floyd = new Floyd({
   apiKey: process.env.FLOYD_API_KEY,
@@ -73,7 +76,7 @@ const allAssets = await floyd.assets.listAll().toArray();
 
 ```typescript
 import express from 'express';
-import { WebhookHandler } from '@floyd/webhooks';
+import { WebhookHandler } from '@tormentalabs/floyd-webhooks';
 
 const app = express();
 const webhooks = new WebhookHandler({

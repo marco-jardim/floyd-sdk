@@ -3,7 +3,7 @@
  * @packageDocumentation
  */
 
-import type { LegalEntity } from '@floyd/types';
+import type { LegalEntity } from '@tormentalabs/floyd-types';
 
 // =============================================================================
 // CPF VALIDATION

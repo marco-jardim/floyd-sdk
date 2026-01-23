@@ -1,5 +1,5 @@
 {
-  "name": "@floyd/sdk",
+  "name": "@tormentalabs/floyd-sdk",
   "version": "1.0.0",
   "description": "Official Node.js SDK for the Floyd Blockchain API",
   "type": "module",
@@ -24,8 +24,8 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@floyd/types": "workspace:*",
-    "@floyd/validators": "workspace:*"
+    "@tormentalabs/floyd-types": "*",
+    "@tormentalabs/floyd-validators": "*"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
@@ -40,7 +40,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/floyd-blockchain/floyd-sdk.git",
+    "url": "https://github.com/marco-jardim/floyd-sdk.git",
     "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/marco-jardim/floyd-sdk/tree/main/packages/sdk",
+  "bugs": {
+    "url": "https://github.com/marco-jardim/floyd-sdk/issues"
   }
 }

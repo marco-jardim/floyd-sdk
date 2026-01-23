@@ -7,18 +7,20 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "test:coverage": "pnpm -r test:coverage",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
     "lint": "eslint packages/*/src --ext .ts",
     "lint:fix": "eslint packages/*/src --ext .ts --fix",
     "format": "prettier --write \"packages/*/src/**/*.ts\"",
     "format:check": "prettier --check \"packages/*/src/**/*.ts\"",
-    "typecheck": "pnpm -r typecheck",
-    "clean": "pnpm -r clean",
-    "prepublishOnly": "pnpm build && pnpm test"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "publish:all": "npm run build && npm publish --workspaces --access public"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -44,6 +46,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/floyd-blockchain/floyd-sdk.git"
+    "url": "https://github.com/marco-jardim/floyd-sdk.git"
+  },
+  "homepage": "https://github.com/marco-jardim/floyd-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/marco-jardim/floyd-sdk/issues"
   }
 }

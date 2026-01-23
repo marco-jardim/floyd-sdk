@@ -26,7 +26,7 @@ import type {
   WebhookEvent,
   AssetCreatedEventData,
   WalletCreatedEventData,
-} from '@floyd/types';
+} from '@tormentalabs/floyd-types';
 import { computeSignature } from './signature.js';
 
 /** Options for generating test events */
@@ -115,7 +115,7 @@ export function generateAssetCreatedEvent(
     ...data,
   };
 
-  return generateTestEvent('asset.created', fullData, options) as WebhookEvent<
+  return generateTestEvent('asset.created', fullData as unknown as Record<string, unknown>, options) as WebhookEvent<
     'asset.created',
     AssetCreatedEventData
   >;
@@ -138,7 +138,7 @@ export function generateWalletCreatedEvent(
     ...data,
   };
 
-  return generateTestEvent('wallet.created', fullData, options) as WebhookEvent<
+  return generateTestEvent('wallet.created', fullData as unknown as Record<string, unknown>, options) as WebhookEvent<
     'wallet.created',
     WalletCreatedEventData
   >;

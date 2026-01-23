@@ -26,7 +26,7 @@
  * ```
  */
 
-import type { FloydClientConfig } from '@floyd/types';
+import type { FloydClientConfig } from '@tormentalabs/floyd-types';
 import { HttpClient } from './http-client.js';
 import { AssetsResource } from './resources/assets.js';
 import { WalletsResource } from './resources/wallets.js';
