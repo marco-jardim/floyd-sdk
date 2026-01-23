@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { WebhookHandler } from './handler.js';
-import { SignatureVerificationError, PayloadParseError } from './errors.js';
+import { PayloadParseError } from './errors.js';
 import { generateSignedPayload, generateAssetCreatedEvent } from './testing.js';
 import { computeSignature } from './signature.js';
 
@@ -28,8 +28,7 @@ describe('WebhookHandler', () => {
   it('throws on invalid signature', () => {
     const body = JSON.stringify({ type: 'asset.created', data: {} });
 
-    expect(() => handler.constructEvent(body, 't=1234567890,v1=invalid'))
-      .toThrow();
+    expect(() => handler.constructEvent(body, 't=1234567890,v1=invalid')).toThrow();
   });
 
   it('throws on invalid JSON payload', () => {
@@ -37,8 +36,9 @@ describe('WebhookHandler', () => {
     const payload = 'not-json';
     const signature = computeSignature(payload, timestamp, TEST_SECRET);
 
-    expect(() => handler.constructEvent(payload, `t=${timestamp},v1=${signature}`))
-      .toThrow(PayloadParseError);
+    expect(() => handler.constructEvent(payload, `t=${timestamp},v1=${signature}`)).toThrow(
+      PayloadParseError
+    );
   });
 
   it('calls handler for specific event', async () => {

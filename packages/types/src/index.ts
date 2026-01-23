@@ -312,6 +312,7 @@ export interface WebhookEvent<T extends WebhookEventType = WebhookEventType, D =
 }
 
 /** Asset created event data */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AssetCreatedEventData extends Asset {}
 
 /** Asset updated event data */
@@ -343,6 +344,7 @@ export interface AssetBlockchainFailedEventData {
 }
 
 /** Wallet created event data */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface WalletCreatedEventData extends Wallet {}
 
 // Type-safe event mapping
@@ -357,7 +359,10 @@ export interface WebhookEventMap {
     'asset.blockchain.confirmed',
     AssetBlockchainConfirmedEventData
   >;
-  'asset.blockchain.failed': WebhookEvent<'asset.blockchain.failed', AssetBlockchainFailedEventData>;
+  'asset.blockchain.failed': WebhookEvent<
+    'asset.blockchain.failed',
+    AssetBlockchainFailedEventData
+  >;
   'asset.accessory.attached': WebhookEvent<
     'asset.accessory.attached',
     { assetId: UUID; accessory: Accessory }

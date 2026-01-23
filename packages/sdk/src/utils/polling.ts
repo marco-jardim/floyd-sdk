@@ -32,6 +32,7 @@ export async function waitForConfirmation(
 
   const startTime = Date.now();
 
+  // eslint-disable-next-line no-constant-condition
   while (true) {
     // Check for abort
     if (signal?.aborted) {
@@ -74,6 +75,7 @@ export async function waitFor<T>(
 
   const startTime = Date.now();
 
+  // eslint-disable-next-line no-constant-condition
   while (true) {
     // Check for abort
     if (signal?.aborted) {
