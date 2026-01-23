@@ -1,6 +1,6 @@
 {
   "name": "@tormentalabs/floyd-webhooks",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Webhook handling SDK for the Floyd Blockchain API",
   "type": "module",
   "main": "./dist/index.js",
