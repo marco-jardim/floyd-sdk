@@ -44,6 +44,13 @@ export {
   NetworkError,
   AbortError,
   ConfigurationError,
+  ConflictError,
+  BlockchainError,
+  // Utilities
+  isFloydError,
+  isRetryableError,
+  getUserMessage,
+  type ErrorContext,
 } from './errors.js';
 
 // Resources

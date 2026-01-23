@@ -13,12 +13,13 @@ import type {
 } from '@tormentalabs/floyd-types';
 
 import {
-  FloydError,
   NetworkError,
   TimeoutError,
   AbortError,
   RateLimitError,
   createErrorFromResponse,
+  ConfigurationError,
+  type ErrorContext,
 } from './errors.js';
 import { withRetry, DEFAULT_RETRY_CONFIG } from './utils/retry.js';
 import { IdempotencyManager } from './utils/idempotency.js';
@@ -40,6 +41,36 @@ interface CacheEntry {
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 /**
+ * Extract resource context from API path
+ * e.g., /assets/123 -> { resource: 'asset', resourceId: '123' }
+ */
+function extractContext(method: HttpMethod, path: string): ErrorContext {
+  const context: ErrorContext = { method, path };
+  
+  // Match patterns like /assets/:id, /wallets/:userId, etc.
+  const patterns = [
+    { regex: /^\/assets\/([^/]+)/, resource: 'asset' },
+    { regex: /^\/wallets\/([^/]+)/, resource: 'wallet' },
+    { regex: /^\/history/, resource: 'history' },
+    { regex: /^\/blockchain/, resource: 'blockchain' },
+    { regex: /^\/metadata\/([^/]+)/, resource: 'metadata' },
+  ];
+  
+  for (const { regex, resource } of patterns) {
+    const match = path.match(regex);
+    if (match) {
+      context.resource = resource;
+      if (match[1]) {
+        context.resourceId = match[1];
+      }
+      break;
+    }
+  }
+  
+  return context;
+}
+
+/**
  * HTTP client for Floyd API
  */
 export class HttpClient {
@@ -56,7 +87,9 @@ export class HttpClient {
 
   constructor(config: FloydClientConfig) {
     if (!config.apiKey) {
-      throw new FloydError('API key is required', 'CONFIGURATION_ERROR');
+      throw new ConfigurationError(
+        'API Key é obrigatória. Configure a variável FLOYD_API_KEY ou passe apiKey nas opções.'
+      );
     }
 
     this.apiKey = config.apiKey;
@@ -84,6 +117,7 @@ export class HttpClient {
   ): Promise<T> {
     const url = `${this.baseUrl}${path}`;
     const cacheKey = method === 'GET' ? `${method}:${url}` : undefined;
+    const errorContext = extractContext(method, path);
 
     // Check cache for GET requests
     if (cacheKey && this.cacheConfig.enabled && !options.skipCache) {
@@ -132,7 +166,7 @@ export class HttpClient {
     );
 
     // Parse response
-    const data = await this.parseResponse<T>(response);
+    const data = await this.parseResponse<T>(response, errorContext);
 
     // Run afterResponse hooks
     for (const hook of this.hooks.afterResponse ?? []) {
@@ -177,15 +211,15 @@ export class HttpClient {
       // Handle abort errors
       if (error instanceof DOMException && error.name === 'AbortError') {
         if (options.signal?.aborted) {
-          throw new AbortError('Request was aborted by user', { cause: error });
+          throw new AbortError('Request was aborted by user', { cause: error, context: { method: request.method as HttpMethod, path: new URL(request.url).pathname } });
         }
-        throw new TimeoutError(timeout, { cause: error });
+        throw new TimeoutError(timeout, { cause: error, context: { method: request.method as HttpMethod, path: new URL(request.url).pathname } });
       }
 
       // Handle network errors
       throw new NetworkError(
         error instanceof Error ? error.message : 'Network request failed',
-        { cause: error }
+        { cause: error, context: { method: request.method as HttpMethod, path: new URL(request.url).pathname } }
       );
     } finally {
       clearTimeout(timeoutId);
@@ -195,7 +229,7 @@ export class HttpClient {
   /**
    * Parse response body and handle errors
    */
-  private async parseResponse<T>(response: Response): Promise<T> {
+  private async parseResponse<T>(response: Response, context: ErrorContext): Promise<T> {
     const contentType = response.headers.get('content-type');
     const isJson = contentType?.includes('application/json');
 
@@ -220,11 +254,12 @@ export class HttpClient {
         const retryAfter = response.headers.get('Retry-After');
         throw new RateLimitError(
           errorResponse.error ?? 'Rate limit exceeded',
-          retryAfter ? parseInt(retryAfter, 10) : undefined
+          retryAfter ? parseInt(retryAfter, 10) : undefined,
+          { context }
         );
       }
 
-      throw createErrorFromResponse(response.status, errorResponse);
+      throw createErrorFromResponse(response.status, errorResponse, context);
     }
 
     return data as T;
